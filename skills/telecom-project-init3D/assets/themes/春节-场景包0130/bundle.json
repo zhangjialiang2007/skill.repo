@@ -1,0 +1,26 @@
+{
+  "author": "aHV5YW5n",
+  "dependencies": {},
+  "description": "The earth project",
+  "external": {
+    "encrypt-files": [
+      "map.bundle.json",
+      "manifest.json",
+      "^model/[^]*(.json$|.gltf$)"
+    ],
+    "preview": "preview.png",
+    "source-from": "citybuilder2.5.13",
+    "thingjs-x": {
+      "extend": {
+        "r-type-group": "地图"
+      },
+      "plugin-type": "theme_map",
+      "theme": "空球"
+    }
+  },
+  "id": "1572450",
+  "main": "map.bundle.json",
+  "name": "创建地球",
+  "type": "map",
+  "version": "2.0.0"
+}

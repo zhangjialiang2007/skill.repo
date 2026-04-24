@@ -1,0 +1,13 @@
+@use './dark/index' as dark;
+@use './light/index' as light;
+
+$dark-theme: 'dark';
+$light-theme: 'light';
+
+html.#{$dark-theme} {
+  @include dark.theme;
+}
+
+html.#{$light-theme} {
+  @include light.theme;
+}

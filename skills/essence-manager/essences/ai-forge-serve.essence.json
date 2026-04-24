@@ -1,0 +1,400 @@
+{
+  "essence": {
+    "version": "1.0",
+    "meta": {
+      "name": "ai-forge-serve",
+      "type": "api_server",
+      "industry": "AI服务",
+      "description": "AI对话服务聚合网关，支持阿里云通义千问和RAGChat多平台AI对话，统一处理流式响应",
+      "source_repo": "https://git.uino.com/thingjs_base/thingjs_api/api/ai-forge-serve.git",
+      "language": "JavaScript (Node.js)",
+      "created_at": "2024-04-13",
+      "updated_at": "2026-04-15",
+      "team": "thingjs_base",
+      "tags": ["ai", "gateway", "streaming", "rag"]
+    },
+    "tech_stack": {
+      "frontend": [],
+      "backend": [
+        {"name": "Node.js", "version": ">=18", "usage": "JavaScript运行时"},
+        {"name": "Express", "version": "5.2.1", "usage": "Web框架"},
+        {"name": "node-fetch", "version": "3.3.2", "usage": "HTTP请求"}
+      ],
+      "database": [],
+      "infrastructure": [],
+      "ai_ml": [
+        {"name": "阿里云通义千问", "version": "", "usage": "AI模型服务商"},
+        {"name": "RAGChat", "version": "1.2.13", "usage": "RAG对话服务框架"},
+        {"name": "@uino/rag-chat", "version": "1.2.13", "usage": "内部RAG实现"}
+      ]
+    },
+    "architecture": {
+      "style": "layered",
+      "layers": [
+        {
+          "name": "展现层 (Gateway)",
+          "order": 1,
+          "description": "Express路由和中间件，处理客户端请求",
+          "technologies": ["Express"],
+          "components": [
+            {
+              "name": "index.js",
+              "path": "src/index.js",
+              "description": "应用入口，配置Express服务器",
+              "responsibilities": ["初始化Express", "注册中间件", "注册路由", "启动HTTP服务"],
+              "dependencies": ["middlewares.js", "controllers.js"]
+            },
+            {
+              "name": "middlewares.js",
+              "path": "src/middlewares.js",
+              "description": "客户端ID中间件",
+              "responsibilities": ["生成/获取客户端ID", "注册客户端到ClientManager"],
+              "dependencies": ["clientManager.js"]
+            }
+          ]
+        },
+        {
+          "name": "控制层 (Controllers)",
+          "order": 2,
+          "description": "处理HTTP请求的控制器",
+          "technologies": ["Express"],
+          "components": [
+            {
+              "name": "controllers.js",
+              "path": "src/controllers.js",
+              "description": "核心业务控制器",
+              "responsibilities": ["健康检查", "客户端状态查询", "消息处理路由", "流式响应处理"],
+              "dependencies": ["clientManager.js", "agents/*"]
+            }
+          ]
+        },
+        {
+          "name": "代理层 (Agents)",
+          "order": 3,
+          "description": "AI平台代理，处理与各AI服务的通信",
+          "technologies": ["阿里云API", "RAGChat"],
+          "components": [
+            {
+              "name": "aliyun-agent.js",
+              "path": "src/agents/aliyun-agent.js",
+              "description": "阿里云通义千问代理",
+              "responsibilities": ["调用阿里云API", "流式响应处理", "模型参数配置", "请求日志记录"],
+              "dependencies": ["const.js", "utils.js"]
+            },
+            {
+              "name": "ragchat-agent.js",
+              "path": "src/agents/ragchat-agent.js",
+              "description": "RAGChat服务代理",
+              "responsibilities": ["RAGChat会话管理", "消息改写", "流式响应处理", "历史记录管理"],
+              "dependencies": ["@uino/rag-chat", "aliyun-agent.js"]
+            }
+          ]
+        },
+        {
+          "name": "共享层 (Shared)",
+          "order": 4,
+          "description": "跨模块共享的状态管理",
+          "technologies": [],
+          "components": [
+            {
+              "name": "clientManager.js",
+              "path": "src/clientManager.js",
+              "description": "客户端连接管理器",
+              "responsibilities": ["客户端注册", "请求计数", "连接状态追踪"],
+              "dependencies": []
+            }
+          ]
+        }
+      ],
+      "data_flow": [
+        {
+          "from": "客户端",
+          "to": "index.js (Express)",
+          "description": "HTTP POST /api/message",
+          "protocol": "HTTP"
+        },
+        {
+          "from": "controllers.js",
+          "to": "aliyun-agent.js / ragchat-agent.js",
+          "description": "根据 platform 参数路由到对应 Agent",
+          "protocol": "内部"
+        },
+        {
+          "from": "Agent",
+          "to": "控制器流处理",
+          "description": "返回流式响应 (ReadableStream)",
+          "protocol": "内部"
+        },
+        {
+          "from": "controllers.js",
+          "to": "客户端",
+          "description": "流式返回 AI 响应",
+          "protocol": "HTTP chunked"
+        }
+      ],
+      "diagram_url": ""
+    },
+    "functionality": {
+      "summary": "作为AI对话服务的统一网关，聚合阿里云通义千问和RAGChat两个AI平台，提供流式响应的对话接口",
+      "core_features": [
+        {
+          "id": "F001",
+          "name": "多平台AI对话",
+          "category": "core",
+          "description": "支持根据配置调用阿里云通义千问或RAGChat进行AI对话",
+          "user_story": "客户端发送消息，系统根据配置路由到对应的AI平台进行处理",
+          "input": "message: { config: { platform: 'aliyun'|'ragchat', ... }, content: [...] }",
+          "output": "流式文本响应 (text/plain; charset=utf-8)",
+          "business_rules": [
+            "platform 参数区分调用平台 (aliyun/ragchat)",
+            "支持可选参数: temperature, top_p, max_tokens, presence_penalty, frequency_penalty, think",
+            "非思考模式自动注入 /no_think 指令"
+          ],
+          "related_components": ["controllers.js", "aliyun-agent.js", "ragchat-agent.js"]
+        },
+        {
+          "id": "F002",
+          "name": "流式响应转发",
+          "category": "core",
+          "description": "将AI服务的流式响应实时转发给客户端",
+          "user_story": "AI模型逐字生成回复时，客户端能实时看到输出",
+          "input": "ReadableStream from AI provider",
+          "output": "HTTP chunked transfer 响应",
+          "business_rules": [
+            "设置 Content-Type: text/plain; charset=utf-8",
+            "使用 Transfer-Encoding: chunked",
+            "允许所有域访问 (Access-Control-Allow-Origin: *)"
+          ],
+          "related_components": ["controllers.js"]
+        },
+        {
+          "id": "F003",
+          "name": "客户端识别与追踪",
+          "category": "core",
+          "description": "通过中间件识别客户端，支持按客户端记录请求日志",
+          "user_story": "系统追踪每个客户端的请求次数和连接状态",
+          "input": "X-Client-Id header 或自动生成的客户端ID",
+          "output": "X-Client-Id response header",
+          "business_rules": [
+            "优先使用请求头 X-Client-Id",
+            "无则根据IP+时间生成 clientId 格式: client_{ip}_{YYYY-MM-DD-HH}",
+            "每个客户端的请求会记录到独立日志文件 logs/{clientId}.json"
+          ],
+          "related_components": ["middlewares.js", "clientManager.js"]
+        },
+        {
+          "id": "F004",
+          "name": "健康检查",
+          "category": "core",
+          "description": "提供服务健康状态检查接口",
+          "user_story": "运维监控服务可用性",
+          "input": "GET /health",
+          "output": "{ status: 'ok', clientCount, totalRequests, clientId }",
+          "business_rules": ["返回 HTTP 200"],
+          "related_components": ["controllers.js"]
+        },
+        {
+          "id": "F005",
+          "name": "RAG增强对话",
+          "category": "enhancement",
+          "description": "通过RAGChat框架支持带检索增强的对话",
+          "user_story": "需要结合知识库进行问答时使用",
+          "input": "platform='ragchat' 的消息请求",
+          "output": "经过RAG增强的流式响应",
+          "business_rules": [
+            "支持 isLastRequest 参数标记会话结束",
+            "会话结束时保存对话历史到内存和持久化存储"
+          ],
+          "related_components": ["ragchat-agent.js"]
+        }
+      ],
+      "edge_cases": [
+        {
+          "scenario": "消息体缺少 message 字段",
+          "handling": "返回 400 错误: 'Message is required'"
+        },
+        {
+          "scenario": "message JSON 解析失败",
+          "handling": "进入异常处理，返回 'internal server error'"
+        },
+        {
+          "scenario": "AI 服务调用失败",
+          "handling": "抛出异常，由 controllers 捕获并返回 500 错误"
+        },
+        {
+          "scenario": "流读取异常",
+          "handling": "捕获错误并返回 500: 'Error processing stream'"
+        }
+      ]
+    },
+    "interfaces": {
+      "standards": ["RESTful", "JSON", "Server-Sent Events (chunked)"],
+      "base_url": "http://localhost:3000",
+      "auth_type": "none",
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/api/message",
+          "name": "消息处理",
+          "description": "发送消息给AI服务，返回流式响应",
+          "request": {
+            "headers": {
+              "Content-Type": "application/json",
+              "X-Client-Id": "可选，客户端标识"
+            },
+            "body": {
+              "message": "JSON字符串，包含 config 和 content 字段"
+            }
+          },
+          "response": {
+            "success": {
+              "type": "text/plain; charset=utf-8",
+              "description": "流式文本响应"
+            }
+          },
+          "example": {
+            "request": {
+              "message": "{\"config\":{\"platform\":\"aliyun\",\"temperature\":0.7,\"think\":false},\"content\":[{\"role\":\"user\",\"content\":\"你好\"}]}"
+            }
+          },
+          "errors": [
+            {"code": 400, "message": "Message is required"},
+            {"code": 500, "message": "internal server error"}
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/health",
+          "name": "健康检查",
+          "description": "检查服务健康状态",
+          "request": {
+            "headers": {},
+            "query_params": {}
+          },
+          "response": {
+            "success": {
+              "type": "application/json",
+              "example": "{\"status\":\"ok\",\"message\":\"Server is running\",\"clientCount\":5,\"totalRequests\":100,\"clientId\":\"client_127.0.0.1_2026-04-15-15\"}"
+            }
+          },
+          "errors": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/clients",
+          "name": "客户端状态",
+          "description": "获取所有客户端连接状态",
+          "request": {
+            "headers": {},
+            "query_params": {}
+          },
+          "response": {
+            "success": {
+              "type": "application/json",
+              "example": "{\"clientCount\":5,\"totalRequests\":100,\"clients\":[...],\"clientId\":\"...\"}"
+            }
+          },
+          "errors": []
+        }
+      ]
+    },
+    "code_patterns": [
+      {
+        "id": "P001",
+        "type": "stream_processing",
+        "name": "流式响应转发",
+        "description": "将上游流式响应逐块转发给下游客户端的通用模式",
+        "context": "AI服务返回流式数据时，需要实时转发给HTTP客户端",
+        "code": "const reader = stream.getReader();\nasync function readStream() {\n  while (true) {\n    const { done, value } = await reader.read();\n    if (done) { res.end(); break; }\n    if (typeof value === 'string') res.write(value);\n    else if (value instanceof Uint8Array) res.write(new TextDecoder().decode(value));\n  }\n}\nawait readStream();",
+        "language": "JavaScript",
+        "file_path": "src/controllers.js"
+      },
+      {
+        "id": "P002",
+        "type": "middleware",
+        "name": "客户端标识中间件",
+        "description": "从请求头提取或自动生成客户端唯一标识",
+        "context": "需要追踪每个客户端的请求和状态时",
+        "code": "function clientIdMiddleware(req, res, next) {\n  req.clientId = req.headers['x-client-id'] || \n    `client_${req.ip}_${new Date().toISOString().slice(0,13)}`;\n  clientManager.registerClient(req.clientId);\n  res.setHeader('X-Client-Id', req.clientId);\n  next();\n}",
+        "language": "JavaScript",
+        "file_path": "src/middlewares.js"
+      },
+      {
+        "id": "P003",
+        "type": "api_handler",
+        "name": "平台路由处理",
+        "description": "根据配置参数路由到不同处理器",
+        "context": "需要支持多后端/多平台的服务聚合",
+        "code": "async function processMessageContent(config, message, options) {\n  let platform = config.platform.toLowerCase();\n  if (platform === 'aliyun') {\n    return await aliyunProcessMessage(config, message, options);\n  } else if (platform === 'ragchat') {\n    return await ragchatProcessMessage(config, message, options);\n  }\n}",
+        "language": "JavaScript",
+        "file_path": "src/controllers.js"
+      },
+      {
+        "id": "P004",
+        "type": "authentication",
+        "name": "Bearer Token 认证",
+        "description": "为外部API调用添加Bearer认证头",
+        "context": "调用需要认证的外部AI服务",
+        "code": "const resp = await fetch(url, {\n  method: 'POST',\n  headers: {\n    'Content-Type': 'application/json',\n    Authorization: `Bearer ${ALIYUN_API_KEY}`\n  },\n  body: JSON.stringify(body)\n});",
+        "language": "JavaScript",
+        "file_path": "src/agents/aliyun-agent.js"
+      },
+      {
+        "id": "P005",
+        "type": "error_handling",
+        "name": "流处理异常捕获",
+        "description": "在异步流读取中优雅处理异常",
+        "context": "处理可能中断的流式响应",
+        "code": "await readStream().catch(error => {\n  console.error('Error reading stream:', error);\n  res.status(500).end('Error processing stream');\n});",
+        "language": "JavaScript",
+        "file_path": "src/controllers.js"
+      },
+      {
+        "id": "P006",
+        "type": "state_management",
+        "name": "单例客户端管理器",
+        "description": "使用模块级单例管理共享状态",
+        "context": "需要在多个请求间共享客户端连接信息",
+        "code": "class ClientManager {\n  constructor() {\n    this.clients = new Map();\n    this.requestCounter = 0;\n  }\n  // ... methods\n}\nexport default new ClientManager();",
+        "language": "JavaScript",
+        "file_path": "src/clientManager.js"
+      }
+    ],
+    "deployment": {
+      "environment": "Node.js >=18",
+      "requirements": [
+        "Node.js 18.0.0 或更高版本",
+        "npm 或 yarn 包管理器",
+        "阿里云API密钥 (ALIYUN_API_KEY)",
+        "阿里云API端点 (ALIYUN_BASE_URL)",
+        "RAGChat配置 (如使用 ragchat 平台)"
+      ],
+      "config_vars": [
+        {
+          "name": "ALIYUN_API_KEY",
+          "required": true,
+          "description": "阿里云API密钥",
+          "example": "sk-xxxxxxxxxxxxxxxx"
+        },
+        {
+          "name": "ALIYUN_BASE_URL",
+          "required": true,
+          "description": "阿里云API端点",
+          "example": "https://dashscope.aliyuncs.com/compatible-mode/v1"
+        },
+        {
+          "name": "ALIYUN_MODEL",
+          "required": false,
+          "description": "使用的模型名称",
+          "example": "qwen-plus"
+        }
+      ],
+      "start_command": "npm run dev 或 node src/index.js",
+      "health_check": {
+        "endpoint": "/health",
+        "method": "GET",
+        "expected_status": 200
+      }
+    }
+  }
+}

@@ -1,0 +1,1970 @@
+{
+  "version": "2.6.2",
+  "earthVersion": "2.0",
+  "projectName": "创建地球",
+  "success": 1,
+  "data": {
+    "layers": [
+      {
+        "geoObjectType": "GeoLine",
+        "url": "/geojson/中国边线.geojson",
+        "extrudeFactor": 1,
+        "offsetHeight": 10000,
+        "offsetHeightFactor": 1,
+        "groundHeightFactor": 1,
+        "idField": "id",
+        "nameField": "name",
+        "infoWindow": null,
+        "visible": true,
+        "visibleLevel": [
+          0,
+          23
+        ],
+        "id": "BE562BF2-52DE-4330-8F6A-5FAA16AB2411",
+        "name": "中国边线",
+        "uuid": "BE562BF2-52DE-4330-8F6A-5FAA16AB2411",
+        "style": {
+          "alphaMap": null,
+          "radialSegments": 8,
+          "cornerSplit": 10,
+          "growSpeed": 0,
+          "speed": 0.1,
+          "lineType": "Plane",
+          "width": 5,
+          "url": "/image/b.png",
+          "gradient": null,
+          "repeat": [
+            1,
+            1
+          ],
+          "textureWrap": "Stretch",
+          "textureSize": 100,
+          "effect": true,
+          "glowStrength": 1,
+          "tailing": false,
+          "radial": false,
+          "depthTest": true,
+          "depthWrite": false,
+          "transparent": true,
+          "blending": true,
+          "lights": false,
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "opacity": 0.4,
+          "sideType": "Front"
+        },
+        "userData": {
+          "__fromCityBuilder__": true
+        },
+        "type": "FeatureLayer",
+        "renderOrder": 12,
+        "pickable": true
+      },
+      {
+        "geoObjectType": "GeoLine",
+        "url": "/geojson/100000_subpolyline_02.geojson",
+        "extrudeFactor": 1,
+        "offsetHeight": 500,
+        "offsetHeightFactor": 1,
+        "groundHeightFactor": 1,
+        "idField": "id",
+        "nameField": "name",
+        "infoWindow": null,
+        "visible": true,
+        "visibleLevel": [
+          0,
+          22
+        ],
+        "id": "21B93614-AD51-473C-96DF-36A30D678B19",
+        "name": "中国行政线",
+        "uuid": "21B93614-AD51-473C-96DF-36A30D678B19",
+        "style": {
+          "alphaMap": null,
+          "radialSegments": 8,
+          "cornerSplit": 10,
+          "growSpeed": 0,
+          "speed": 0.1,
+          "lineType": "Plane",
+          "width": 1,
+          "url": "/image/a.png",
+          "gradient": null,
+          "repeat": [
+            1,
+            1
+          ],
+          "textureWrap": "Stretch",
+          "textureSize": 100,
+          "effect": true,
+          "glowStrength": 0.7,
+          "tailing": false,
+          "radial": false,
+          "depthTest": true,
+          "depthWrite": false,
+          "transparent": true,
+          "blending": true,
+          "lights": false,
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "opacity": 0.6,
+          "sideType": "Front"
+        },
+        "userData": {
+          "__fromCityBuilder__": true
+        },
+        "type": "FeatureLayer",
+        "renderOrder": 11,
+        "pickable": true
+      },
+      {
+        "geoObjectType": "GeoPolygon",
+        "url": "/geojson/中国省面.geojson",
+        "extrudeFactor": 1,
+        "offsetHeight": 100,
+        "offsetHeightFactor": 1,
+        "groundHeightFactor": 1,
+        "idField": "id",
+        "nameField": "name",
+        "infoWindow": null,
+        "visible": true,
+        "visibleLevel": [
+          0,
+          4
+        ],
+        "granularity": 0.017,
+        "id": "8D70D4AA-A3DD-44AF-BB83-BF9BC2B2F655",
+        "name": "中国省面",
+        "uuid": "8D70D4AA-A3DD-44AF-BB83-BF9BC2B2F655",
+        "style": {
+          "textureSize": [
+            700000,
+            700000
+          ],
+          "envMap": null,
+          "aoMap": null,
+          "window": null,
+          "repeat": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "opacity": 0.2,
+          "metalness": [
+            0,
+            0
+          ],
+          "roughness": [
+            1,
+            1
+          ],
+          "specularFactor": [
+            1,
+            1
+          ],
+          "sideType": "Front",
+          "textureWrap": "Repeat",
+          "url": [
+            "/image/bj.png",
+            ""
+          ],
+          "speed": [
+            0,
+            0
+          ],
+          "effect": false,
+          "glowStrength": 0.5,
+          "tailing": false,
+          "radial": false,
+          "depthTest": true,
+          "depthWrite": true,
+          "transparent": true,
+          "blending": false,
+          "lights": true
+        },
+        "userData": {
+          "__fromCityBuilder__": true
+        },
+        "type": "FeatureLayer",
+        "renderOrder": 9,
+        "pickable": true
+      },
+      {
+        "geoObjectType": "GeoPolygon",
+        "url": "/geojson/100000_polygon_02.geojson",
+        "extrudeFactor": 1,
+        "offsetHeight": 0,
+        "offsetHeightFactor": 1,
+        "groundHeightFactor": 1,
+        "idField": "id",
+        "nameField": "name",
+        "infoWindow": null,
+        "visible": true,
+        "visibleLevel": [
+          0,
+          4
+        ],
+        "id": "86A9B70F-A429-4BDB-BE0B-EB6B1B74A9BE",
+        "name": "100000_polygon_02",
+        "uuid": "86A9B70F-A429-4BDB-BE0B-EB6B1B74A9BE",
+        "style": {
+          "outline": {
+            "alphaMap": null,
+            "radialSegments": 8,
+            "cornerSplit": 10,
+            "growSpeed": 0,
+            "speed": 0,
+            "lineType": "Plane",
+            "width": 0,
+            "url": "",
+            "gradient": null,
+            "repeat": [
+              1,
+              1
+            ],
+            "textureWrap": "Stretch",
+            "textureSize": 100,
+            "effect": false,
+            "glowStrength": 0.5,
+            "tailing": false,
+            "radial": false,
+            "depthTest": true,
+            "depthWrite": false,
+            "transparent": true,
+            "blending": false,
+            "lights": false,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "opacity": 0,
+            "sideType": "Front"
+          },
+          "envMap": null,
+          "aoMap": null,
+          "window": null,
+          "repeat": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "color": [
+            1,
+            0,
+            0
+          ],
+          "opacity": 0.4,
+          "metalness": [
+            0,
+            0
+          ],
+          "roughness": [
+            1,
+            1
+          ],
+          "specularFactor": [
+            1,
+            1
+          ],
+          "gradient": null,
+          "sideType": "Front",
+          "textureWrap": "Repeat",
+          "url": [
+            "/image/渐变2.png",
+            ""
+          ],
+          "speed": [
+            0,
+            0
+          ],
+          "effect": false,
+          "glowStrength": 0,
+          "tailing": false,
+          "radial": false,
+          "depthTest": true,
+          "depthWrite": true,
+          "transparent": true,
+          "blending": false,
+          "lights": true
+        },
+        "userData": {
+          "__fromCityBuilder__": true
+        },
+        "type": "FeatureLayer",
+        "renderOrder": 8,
+        "pickable": true
+      },
+      {
+        "geoObjectType": "GeoLine",
+        "url": "/geojson/1000000_polyline_02.geojson",
+        "extrudeFactor": 1,
+        "offsetHeight": 10000,
+        "offsetHeightFactor": 1,
+        "groundHeightFactor": 1,
+        "idField": "id",
+        "nameField": "name",
+        "infoWindow": null,
+        "visible": true,
+        "visibleLevel": [
+          0,
+          23
+        ],
+        "id": "5D99B940-27B3-4D07-99FC-A60B28241D18",
+        "name": "世界行政线",
+        "uuid": "5D99B940-27B3-4D07-99FC-A60B28241D18",
+        "style": {
+          "alphaMap": null,
+          "radialSegments": 8,
+          "cornerSplit": 10,
+          "growSpeed": 0,
+          "speed": 0.1,
+          "lineType": "Plane",
+          "width": 1,
+          "url": "/image/a.png",
+          "gradient": null,
+          "repeat": [
+            1,
+            1
+          ],
+          "textureWrap": "Stretch",
+          "textureSize": 100,
+          "effect": false,
+          "glowStrength": 0.5,
+          "tailing": false,
+          "radial": false,
+          "depthTest": true,
+          "depthWrite": false,
+          "transparent": true,
+          "blending": false,
+          "lights": false,
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "opacity": 0.4,
+          "sideType": "Front"
+        },
+        "userData": {
+          "__fromCityBuilder__": true
+        },
+        "type": "FeatureLayer",
+        "renderOrder": 7,
+        "pickable": true
+      },
+      {
+        "geoObjectType": "GeoLine",
+        "url": "/geojson/c3cf5c5e29a7f9833d5c89167d5431ea.geojson",
+        "extrudeFactor": 1,
+        "offsetHeight": 0,
+        "offsetHeightFactor": 1,
+        "groundHeightFactor": 1,
+        "idField": "id",
+        "nameField": "name",
+        "infoWindow": null,
+        "visible": true,
+        "visibleLevel": [
+          0,
+          23
+        ],
+        "id": "BF5B6EE2-2AE0-4634-973C-829A9F3D6E7E",
+        "name": "中国行政边线",
+        "uuid": "BF5B6EE2-2AE0-4634-973C-829A9F3D6E7E",
+        "style": {
+          "alphaMap": null,
+          "radialSegments": 8,
+          "cornerSplit": 10,
+          "growSpeed": 0,
+          "speed": 0,
+          "lineType": "Plane",
+          "width": 3,
+          "gradient": null,
+          "repeat": [
+            1,
+            1
+          ],
+          "textureWrap": "Stretch",
+          "textureSize": 100,
+          "effect": true,
+          "glowStrength": 1.2,
+          "tailing": false,
+          "radial": false,
+          "depthTest": true,
+          "depthWrite": false,
+          "transparent": true,
+          "blending": false,
+          "lights": false,
+          "color": [
+            1,
+            0.5215686274509804,
+            0.45098039215686275
+          ],
+          "opacity": 0.1,
+          "sideType": "Front"
+        },
+        "userData": {
+          "__fromCityBuilder__": true
+        },
+        "type": "FeatureLayer",
+        "renderOrder": 6,
+        "pickable": true
+      },
+      {
+        "type": "BigBuildingLayer",
+        "name": "建筑",
+        "geoObjectType": "GeoBuilding",
+        "visible": true,
+        "visibleLevel": [
+          10,
+          22
+        ],
+        "url": "/geojson/建筑.geojson",
+        "extrudeFactor": 1,
+        "extrudeField": "height",
+        "offsetHeight": 0,
+        "groundHeightFactor": 1,
+        "sync": false,
+        "usePickId": true,
+        "useInVisibleIndices": false,
+        "useDynamicExtrude": true,
+        "closeBottom": false,
+        "inVisibleIndices": [],
+        "id": "9C5D4DD6-6164-42DB-9512-F247AAB64BC9",
+        "uuid": "9C5D4DD6-6164-42DB-9512-F247AAB64BC9",
+        "style": {
+          "envMap": {
+            "url": null,
+            "speed": [
+              0,
+              0
+            ],
+            "intensity": [
+              0,
+              0
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "repeat": [
+              1,
+              1
+            ]
+          },
+          "aoMap": {
+            "url": "/image/管道渐变.png",
+            "speed": [
+              0,
+              0
+            ],
+            "intensity": 0.51,
+            "offset": [
+              0,
+              0
+            ],
+            "repeat": [
+              1,
+              1
+            ]
+          },
+          "window": null,
+          "repeat": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "color": [
+            0.5450980392156862,
+            0.6392156862745098,
+            0.8509803921568627
+          ],
+          "opacity": 1,
+          "metalness": [
+            0.44,
+            0.35
+          ],
+          "roughness": [
+            0.7,
+            0.43
+          ],
+          "specularFactor": [
+            0.17,
+            0
+          ],
+          "gradient": null,
+          "sideType": "Front",
+          "textureWrap": "Stretch",
+          "textureSize": [
+            1,
+            1
+          ],
+          "url": [
+            {
+              "condition": "[height<=10]",
+              "value": [
+                "/image/01.png",
+                "/image/1.png"
+              ]
+            },
+            {
+              "condition": "[height>10]&&[height<=20]",
+              "value": [
+                "/image/02.png",
+                "/image/2.png"
+              ]
+            },
+            {
+              "condition": "[height>20]&&[height<=30]",
+              "value": [
+                "/image/01.png",
+                "/image/3.png"
+              ]
+            },
+            {
+              "condition": "[height>30]&&[height<=40]",
+              "value": [
+                "/image/01.png",
+                "/image/4.png"
+              ]
+            },
+            {
+              "condition": "[height>40]&&[height<=50]",
+              "value": [
+                "/image/02.png",
+                "/image/5.png"
+              ]
+            },
+            {
+              "condition": "[height>50]&&[height<=60]",
+              "value": [
+                "/image/01.png",
+                "/image/6.png"
+              ]
+            },
+            {
+              "condition": "[height>60]&&[height<=70]",
+              "value": [
+                "/image/03.png",
+                "/image/7.png"
+              ]
+            },
+            {
+              "condition": "[height>70]&&[height<=80]",
+              "value": [
+                "/image/01.png",
+                "/image/8.png"
+              ]
+            },
+            {
+              "condition": "[height>80]&&[height<=90]",
+              "value": [
+                "/image/03.png",
+                "/image/7.png"
+              ]
+            },
+            {
+              "condition": "[height>90]&&[height<=100]",
+              "value": [
+                "/image/01.png",
+                "/image/4.png"
+              ]
+            },
+            {
+              "condition": "[height>100]&&[height<=171]",
+              "value": [
+                "/image/02.png",
+                "/image/7.png"
+              ]
+            },
+            {
+              "condition": "[height>171]&&[height<=171]",
+              "value": [
+                "/image/06.png",
+                "/image/icon_20220628144250312_543928.png"
+              ]
+            },
+            {
+              "condition": "[height>171]&&[height<=322]",
+              "value": [
+                "/image/06.png",
+                "/image/icon_20220628144250312_543928.png"
+              ]
+            }
+          ],
+          "speed": [
+            0,
+            0
+          ],
+          "effect": false,
+          "glowStrength": 0,
+          "tailing": false,
+          "radial": false,
+          "depthTest": true,
+          "depthWrite": true,
+          "transparent": true,
+          "blending": false,
+          "lights": true
+        },
+        "userData": {
+          "__fromCityBuilder__": true
+        },
+        "renderOrder": 5,
+        "pickable": true
+      },
+      {
+        "geoObjectType": "GeoPolygon",
+        "url": "/geojson/水.geojson",
+        "extrudeFactor": 1,
+        "offsetHeight": 0,
+        "offsetHeightFactor": 1,
+        "groundHeightFactor": 1,
+        "idField": "id",
+        "nameField": "name",
+        "infoWindow": null,
+        "visible": true,
+        "visibleLevel": [
+          10,
+          22
+        ],
+        "id": "24A8AD80-1D40-4648-BD70-D49737B6F5C3",
+        "name": "绿",
+        "uuid": "24A8AD80-1D40-4648-BD70-D49737B6F5C3",
+        "style": {
+          "envMap": null,
+          "aoMap": null,
+          "window": null,
+          "repeat": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "color": [
+            0.023529411764705882,
+            0.07058823529411765,
+            0.03529411764705882
+          ],
+          "opacity": 0.5,
+          "metalness": [
+            0,
+            0
+          ],
+          "roughness": [
+            1,
+            1
+          ],
+          "specularFactor": [
+            1,
+            1
+          ],
+          "gradient": null,
+          "sideType": "Front",
+          "textureWrap": "Repeat",
+          "speed": [
+            0,
+            0
+          ],
+          "effect": false,
+          "glowStrength": 0,
+          "tailing": false,
+          "radial": false,
+          "depthTest": true,
+          "depthWrite": true,
+          "transparent": true,
+          "blending": false,
+          "lights": true
+        },
+        "userData": {
+          "__fromCityBuilder__": true
+        },
+        "type": "FeatureLayer",
+        "renderOrder": 4,
+        "pickable": true
+      },
+      {
+        "geoObjectType": "GeoWater",
+        "url": "/geojson/绿.geojson",
+        "extrudeFactor": 1,
+        "offsetHeight": 1,
+        "offsetHeightFactor": 1,
+        "groundHeightFactor": 1,
+        "idField": "id",
+        "nameField": "name",
+        "infoWindow": null,
+        "visible": true,
+        "visibleLevel": [
+          10,
+          22
+        ],
+        "granularity": 0.02,
+        "id": "0FA7BD21-C366-4A7A-A501-9CE82374BF80",
+        "name": "水",
+        "uuid": "0FA7BD21-C366-4A7A-A501-9CE82374BF80",
+        "style": {
+          "envMap": {
+            "url": "/image/seedvr2 修复_00026_.png",
+            "speed": [
+              0,
+              0
+            ],
+            "intensity": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "repeat": [
+              1,
+              1
+            ]
+          },
+          "normalMap": {
+            "url": "/image/水.png",
+            "speed": [
+              3.7,
+              3.7
+            ],
+            "intensity": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "repeat": [
+              1,
+              1
+            ]
+          },
+          "metalness": 0.86,
+          "roughness": 0.73,
+          "waveAmplitude": 1,
+          "effect": false,
+          "glowStrength": 0.5,
+          "tailing": false,
+          "radial": false,
+          "depthTest": true,
+          "depthWrite": true,
+          "transparent": true,
+          "blending": false,
+          "lights": false,
+          "color": [
+            0.047058823529411764,
+            0.10196078431372549,
+            0.2
+          ],
+          "opacity": 1,
+          "sideType": "Front"
+        },
+        "userData": {
+          "__fromCityBuilder__": true
+        },
+        "type": "FeatureLayer",
+        "renderOrder": 2,
+        "pickable": true
+      }
+    ],
+    "style": [
+      {
+        "fog": true,
+        "atmosphere": true,
+        "fogExpColor": "#ffffff",
+        "fogExpDensity": 0,
+        "fogDensity": 0.718,
+        "fogExp": false,
+        "night": false,
+        "baseColor": [
+          0,
+          0,
+          0
+        ],
+        "gradient": {},
+        "_gradient": {},
+        "baseVisible": true,
+        "visibleLevel": [
+          11,
+          23
+        ],
+        "tileShadowIntensity": 0.382
+      },
+      {
+        "fog": true,
+        "atmosphere": true,
+        "fogExpColor": "#ffffff",
+        "fogExpDensity": 0,
+        "fogDensity": 0.718,
+        "fogExp": false,
+        "night": false,
+        "baseColor": [
+          0,
+          0,
+          0
+        ],
+        "gradient": {},
+        "_gradient": {},
+        "baseVisible": true,
+        "visibleLevel": [
+          0,
+          11
+        ],
+        "tileShadowIntensity": 0.64
+      }
+    ],
+    "earthDecoration": {
+      "cloud": {
+        "visible": false
+      },
+      "layers": [
+        {
+          "geoObjectType": "GeoPolygon",
+          "url": "/geojson/worldPolygon.geojson",
+          "extrudeFactor": 1,
+          "offsetHeight": 0,
+          "offsetHeightFactor": 1,
+          "groundHeightFactor": 1,
+          "idField": "id",
+          "nameField": "name",
+          "infoWindow": null,
+          "visible": true,
+          "visibleLevel": [
+            0,
+            4
+          ],
+          "id": "283B73D5-5FD5-4D53-9846-64EAB61BF762",
+          "name": "worldPolygon",
+          "uuid": "283B73D5-5FD5-4D53-9846-64EAB61BF762",
+          "style": {
+            "outline": {
+              "alphaMap": null,
+              "radialSegments": 8,
+              "cornerSplit": 10,
+              "growSpeed": 0,
+              "speed": 0,
+              "lineType": "Plane",
+              "width": 0,
+              "url": "",
+              "gradient": null,
+              "repeat": [
+                1,
+                1
+              ],
+              "textureWrap": "Stretch",
+              "textureSize": 100,
+              "effect": false,
+              "glowStrength": 0.5,
+              "tailing": false,
+              "radial": false,
+              "depthTest": true,
+              "depthWrite": false,
+              "transparent": true,
+              "blending": false,
+              "lights": false,
+              "color": [
+                1,
+                1,
+                1
+              ],
+              "opacity": 1,
+              "sideType": "Front"
+            },
+            "envMap": {
+              "url": "/assets/images/skybox/Skybox3",
+              "speed": [
+                0,
+                0
+              ],
+              "intensity": [
+                0,
+                0
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            "aoMap": null,
+            "window": null,
+            "repeat": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "color": [
+              1,
+              0.5019607843137255,
+              0.5019607843137255
+            ],
+            "opacity": 1,
+            "metalness": [
+              0.25,
+              0
+            ],
+            "roughness": [
+              0.76,
+              0.36
+            ],
+            "specularFactor": [
+              1,
+              1
+            ],
+            "gradient": null,
+            "sideType": "Front",
+            "textureWrap": "Repeat",
+            "url": [
+              "/image/地球贴图3.jpg",
+              ""
+            ],
+            "speed": [
+              0,
+              0
+            ],
+            "effect": false,
+            "glowStrength": 0,
+            "tailing": false,
+            "radial": false,
+            "depthTest": true,
+            "depthWrite": false,
+            "transparent": true,
+            "blending": true,
+            "lights": true
+          },
+          "userData": {
+            "__isOverlay__": true,
+            "__fromCityBuilder__": true
+          },
+          "type": "FeatureLayer",
+          "renderOrder": -1695,
+          "pickable": true
+        },
+        {
+          "geoObjectType": "GeoPolygon",
+          "url": "/geojson/worldPolygon.geojson",
+          "extrudeFactor": 1,
+          "offsetHeight": 0,
+          "offsetHeightFactor": 1,
+          "groundHeightFactor": 1,
+          "idField": "id",
+          "nameField": "name",
+          "infoWindow": null,
+          "visible": true,
+          "visibleLevel": [
+            0,
+            4
+          ],
+          "id": "ED0A6F81-8E73-4FCB-83AD-AFA8873FD6A0",
+          "name": "worldPolygon",
+          "uuid": "ED0A6F81-8E73-4FCB-83AD-AFA8873FD6A0",
+          "style": {
+            "outline": {
+              "alphaMap": null,
+              "radialSegments": 8,
+              "cornerSplit": 10,
+              "growSpeed": 0,
+              "speed": 0,
+              "lineType": "Plane",
+              "width": 0,
+              "url": "",
+              "gradient": null,
+              "repeat": [
+                1,
+                1
+              ],
+              "textureWrap": "Stretch",
+              "textureSize": 100,
+              "effect": true,
+              "glowStrength": 0.5,
+              "tailing": false,
+              "radial": false,
+              "depthTest": true,
+              "depthWrite": false,
+              "transparent": true,
+              "blending": false,
+              "lights": false,
+              "color": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "opacity": 1,
+              "sideType": "Front"
+            },
+            "envMap": {
+              "url": "",
+              "speed": [
+                0,
+                0
+              ],
+              "intensity": [
+                5.08,
+                5.08
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            "aoMap": {
+              "url": "",
+              "speed": [
+                0,
+                0
+              ],
+              "intensity": 1,
+              "offset": [
+                0,
+                0
+              ],
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            "window": null,
+            "repeat": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "color": [
+              1,
+              1,
+              1
+            ],
+            "opacity": 0.9,
+            "metalness": [
+              0.76,
+              0.44
+            ],
+            "roughness": [
+              0.54,
+              0.34
+            ],
+            "specularFactor": [
+              1,
+              1
+            ],
+            "gradient": null,
+            "sideType": "Front",
+            "textureWrap": "Repeat",
+            "url": [
+              "/image/置换贴图uv规整.png",
+              ""
+            ],
+            "speed": [
+              0,
+              0
+            ],
+            "effect": true,
+            "glowStrength": 0.3,
+            "tailing": false,
+            "radial": false,
+            "depthTest": true,
+            "depthWrite": false,
+            "transparent": true,
+            "blending": false,
+            "lights": true
+          },
+          "userData": {
+            "__isOverlay__": true,
+            "__fromCityBuilder__": true
+          },
+          "type": "FeatureLayer",
+          "renderOrder": -1696,
+          "pickable": true
+        },
+        {
+          "geoObjectType": "GeoPolygon",
+          "url": "/geojson/worldPolygon.geojson",
+          "extrudeFactor": 1,
+          "offsetHeight": 0,
+          "offsetHeightFactor": 1,
+          "groundHeightFactor": 1,
+          "idField": "id",
+          "nameField": "name",
+          "infoWindow": null,
+          "visible": true,
+          "visibleLevel": [
+            0,
+            4
+          ],
+          "id": "EA7B59AD-C1F5-4F0F-891C-4FA638C818B5",
+          "name": "worldPolygon",
+          "uuid": "EA7B59AD-C1F5-4F0F-891C-4FA638C818B5",
+          "style": {
+            "envMap": {
+              "url": null,
+              "speed": [
+                0,
+                0
+              ],
+              "intensity": [
+                0,
+                0
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            "aoMap": {
+              "url": "",
+              "speed": [
+                0,
+                0
+              ],
+              "intensity": 1,
+              "offset": [
+                0,
+                0
+              ],
+              "repeat": [
+                1,
+                1
+              ]
+            },
+            "window": null,
+            "repeat": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "color": [
+              1,
+              0.9333333333333333,
+              0.6
+            ],
+            "opacity": 0.4,
+            "metalness": [
+              0.6,
+              0.86
+            ],
+            "roughness": [
+              0.17,
+              1
+            ],
+            "specularFactor": [
+              1,
+              1
+            ],
+            "gradient": {
+              "0": "rgb(255,68,0)",
+              "1": "rgb(255,238,153)"
+            },
+            "sideType": "Front",
+            "textureWrap": "Repeat",
+            "url": [
+              "/image/遮罩2.png",
+              ""
+            ],
+            "speed": [
+              0,
+              0
+            ],
+            "effect": true,
+            "glowStrength": 0.86,
+            "tailing": false,
+            "radial": false,
+            "depthTest": true,
+            "depthWrite": false,
+            "transparent": true,
+            "blending": false,
+            "lights": true
+          },
+          "userData": {
+            "__isOverlay__": true,
+            "__fromCityBuilder__": true
+          },
+          "type": "FeatureLayer",
+          "renderOrder": -1697,
+          "pickable": true
+        },
+        {
+          "geoObjectType": "GeoPolygon",
+          "url": "/geojson/worldPolygon.geojson",
+          "extrudeFactor": 1,
+          "offsetHeight": 0,
+          "offsetHeightFactor": 1,
+          "groundHeightFactor": 1,
+          "idField": "id",
+          "nameField": "name",
+          "infoWindow": null,
+          "visible": true,
+          "visibleLevel": [
+            0,
+            4
+          ],
+          "id": "D655B6A1-D910-4B7E-8450-20DD06017A20",
+          "name": "worldPolygon",
+          "uuid": "D655B6A1-D910-4B7E-8450-20DD06017A20",
+          "style": {
+            "envMap": null,
+            "aoMap": null,
+            "window": null,
+            "repeat": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "color": [
+              0.00784313725490196,
+              0.0196078431372549,
+              0.03137254901960784
+            ],
+            "opacity": 0.2,
+            "metalness": [
+              0,
+              0
+            ],
+            "roughness": [
+              1,
+              1
+            ],
+            "specularFactor": [
+              1,
+              1
+            ],
+            "gradient": null,
+            "sideType": "Front",
+            "textureWrap": "Repeat",
+            "url": [
+              "/image/遮罩1.png",
+              ""
+            ],
+            "speed": [
+              0,
+              0
+            ],
+            "effect": false,
+            "glowStrength": 0.5,
+            "tailing": false,
+            "radial": false,
+            "depthTest": true,
+            "depthWrite": false,
+            "transparent": true,
+            "blending": true,
+            "lights": true
+          },
+          "userData": {
+            "__isOverlay__": true,
+            "__fromCityBuilder__": true
+          },
+          "type": "FeatureLayer",
+          "renderOrder": -1698,
+          "pickable": true
+        },
+        {
+          "geoObjectType": "GeoLine",
+          "url": "/geojson/无中国国家线.geojson",
+          "extrudeFactor": 1,
+          "offsetHeight": 3000000,
+          "offsetHeightFactor": 1,
+          "groundHeightFactor": 1,
+          "idField": "id",
+          "nameField": "name",
+          "infoWindow": null,
+          "visible": true,
+          "visibleLevel": [
+            0,
+            4
+          ],
+          "id": "8CDCFDA7-01E1-4196-AF37-9D89A776E64B",
+          "name": "无中国国家线",
+          "uuid": "8CDCFDA7-01E1-4196-AF37-9D89A776E64B",
+          "style": {
+            "alphaMap": null,
+            "radialSegments": 8,
+            "cornerSplit": 10,
+            "growSpeed": 0,
+            "speed": 0,
+            "lineType": "Plane",
+            "width": 0.2,
+            "gradient": null,
+            "repeat": [
+              1,
+              1
+            ],
+            "textureWrap": "Stretch",
+            "textureSize": 100,
+            "effect": true,
+            "glowStrength": true,
+            "tailing": false,
+            "radial": false,
+            "depthTest": true,
+            "depthWrite": false,
+            "transparent": true,
+            "blending": true,
+            "lights": false,
+            "color": [
+              0.03137254901960784,
+              1,
+              0.5137254901960784
+            ],
+            "opacity": 0.1,
+            "sideType": "Front"
+          },
+          "userData": {
+            "__isOverlay__": true,
+            "__fromCityBuilder__": true
+          },
+          "type": "FeatureLayer",
+          "renderOrder": -1699,
+          "pickable": true
+        }
+      ],
+      "particles": [],
+      "models": []
+    },
+    "baseMaps": [
+      {
+        "id": "tileLayer_0",
+        "name": "tileLayer_0",
+        "url": "http://webst01.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=6&x={x}&y={y}&z={z}",
+        "visible": true,
+        "visibleLevel": [
+          9,
+          22
+        ],
+        "maximumLevel": 18,
+        "tilingSchemeType": "WebMercator",
+        "style": {
+          "template": "CustomColor",
+          "brightness": 1,
+          "contrast": 0.8,
+          "hue": 0,
+          "saturation": 1.1,
+          "gamma": 1,
+          "grayFilterEnable": false,
+          "grayFilterGradient": {
+            "0": "rgb(44,59,59)",
+            "0.51": "rgb(240,250,249)",
+            "0.89": "rgb(61,72,74)"
+          },
+          "customColor": [
+            0.9019607843137255,
+            0.9294117647058824,
+            0.9176470588235294
+          ]
+        }
+      },
+      {
+        "id": "tileLayer_0",
+        "name": "tileLayer_0",
+        "url": "http://webst01.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=6&x={x}&y={y}&z={z}",
+        "visible": true,
+        "visibleLevel": [
+          0,
+          9
+        ],
+        "maximumLevel": 18,
+        "tilingSchemeType": "WebMercator",
+        "style": {
+          "template": "CustomColor",
+          "brightness": 0.7,
+          "contrast": 0.7,
+          "hue": 0,
+          "saturation": 1,
+          "gamma": 0.8,
+          "grayFilterEnable": false,
+          "grayFilterGradient": {
+            "0": "rgb(20,36,36)",
+            "1": "rgb(0,0,0)",
+            "0.52": "rgb(81,103,117)"
+          },
+          "customColor": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    ],
+    "camera": {
+      "cameraInfo": {
+        "lonlat": [
+          116.26138628116061,
+          41.48349612675333
+        ],
+        "height": 550170.0528327854,
+        "heading": 2.4269872824878322,
+        "pitch": 31.906481626845256,
+        "fov": 30
+      },
+      "animation": {
+        "time": 1000
+      }
+    },
+    "particles": [],
+    "diffusions": [],
+    "scenes": [],
+    "editorScenes": [],
+    "terrain": {
+      "visible": true,
+      "requestWaterMask": false,
+      "exaggeration": 1,
+      "depthMode": 1
+    },
+    "renderSettings": [
+      {
+        "lights": {
+          "ambientLights": [
+            {
+              "name": "mainAmbientLight",
+              "color": "#ffffff",
+              "intensity": 1,
+              "groups": [
+                0
+              ],
+              "coordinates": [
+                104.30264700000001,
+                28.480581
+              ]
+            }
+          ],
+          "directionalLights": [
+            {
+              "enableShadow": true,
+              "intensity": 1.6,
+              "color": "#fffaf2",
+              "shadowBias": -0.003,
+              "shadowQuality": 4096,
+              "horzAngle": 12,
+              "vertAngle": 45,
+              "visible": true,
+              "bindCamera": true,
+              "distance": 4705.123483260909,
+              "farFactor": 2,
+              "groups": [
+                0
+              ],
+              "coordinates": [
+                104.30264700000001,
+                28.480581
+              ]
+            },
+            {
+              "enableShadow": false,
+              "intensity": 0.5,
+              "color": "#ffffff",
+              "shadowBias": -0.003,
+              "shadowQuality": 2048,
+              "horzAngle": -205,
+              "vertAngle": 45,
+              "visible": true,
+              "bindCamera": false,
+              "distance": 2000,
+              "farFactor": 2,
+              "groups": [
+                0
+              ],
+              "coordinates": [
+                104.30264700000001,
+                28.480581
+              ]
+            },
+            {
+              "enableShadow": false,
+              "intensity": 0.3,
+              "color": "#ffffff",
+              "shadowBias": -0.003,
+              "shadowQuality": 2048,
+              "horzAngle": -165.4,
+              "vertAngle": -360,
+              "visible": true,
+              "bindCamera": false,
+              "distance": 2000,
+              "farFactor": 2,
+              "groups": [
+                0
+              ],
+              "coordinates": [
+                104.30264700000001,
+                28.480581
+              ]
+            }
+          ],
+          "hemisphereLights": [
+            {
+              "name": "",
+              "intensity": 0.1,
+              "color": "#4dcfff",
+              "groundColor": "#222222",
+              "groups": [
+                0
+              ],
+              "coordinates": [
+                104.30264700000001,
+                28.480581
+              ]
+            }
+          ]
+        },
+        "cameraEffects": {
+          "glow": {
+            "enable": true,
+            "strength": 1.86,
+            "threshold": 0.2,
+            "radius": 0.4,
+            "tag": "MiddleGlow"
+          },
+          "innerGlow": {
+            "color": [
+              1,
+              0,
+              0,
+              1
+            ],
+            "enable": true,
+            "strength": 2,
+            "stride": 10
+          },
+          "tailing": {
+            "enable": true,
+            "direction": [
+              0,
+              1
+            ],
+            "center": [
+              0.5,
+              0.5
+            ]
+          },
+          "radial": {
+            "enable": true,
+            "center": [
+              0.5,
+              0.5
+            ]
+          },
+          "ghosting": {
+            "enable": true,
+            "center": [
+              0.5,
+              0.5
+            ]
+          },
+          "lineBloom": {
+            "enable": true,
+            "blendRate": 0.7,
+            "blurSize": 1,
+            "strength": 1
+          },
+          "outLine": {
+            "strength": 1.5,
+            "thickness": 1
+          }
+        },
+        "postEffects": {
+          "enable": true,
+          "bloom": {
+            "enable": true,
+            "strength": 0.19,
+            "radius": 3.1,
+            "threshold": 0.54
+          },
+          "screenSpaceAmbientOcclusion": {
+            "enable": true,
+            "radius": 1.6,
+            "quality": "ultra",
+            "intensity": 0.68,
+            "temporalFilter": true,
+            "ignoreTransparent": false
+          },
+          "groundTruthAmbientOcclusion": {
+            "enable": true,
+            "multiBounce": true,
+            "maxDistance": 36.3,
+            "maxPixel": 21,
+            "rayMarchSegment": 10,
+            "darkFactor": 1
+          },
+          "screenSpaceReflection": {
+            "enable": false,
+            "maxRayDistance": 213,
+            "pixelStride": 23,
+            "enablePixelStrideZCutoff": false,
+            "falloff": 0,
+            "strength": 0.8,
+            "pixelStrideZCutoff": 50,
+            "screenEdgeFadeStart": 0.9,
+            "eyeFadeStart": 0.4,
+            "eyeFadeEnd": 0.8,
+            "minGlossiness": 0.2
+          },
+          "colorCorrection": {
+            "enable": true,
+            "exposure": 0,
+            "brightness": 0,
+            "contrast": 1.01,
+            "saturation": 1.1,
+            "gamma": 1
+          },
+          "dof": {
+            "enable": false,
+            "focalDepth": 1,
+            "focalLength": 24,
+            "fstop": 0.9,
+            "maxblur": 1,
+            "threshold": 0.9,
+            "gain": 1,
+            "bias": 0.5,
+            "dithering": 0.0001
+          },
+          "vignetting": {
+            "enable": false,
+            "color": [
+              0.19215686274509805,
+              0.5450980392156862,
+              0.8
+            ],
+            "offset": 1.5
+          },
+          "blurEdge": {
+            "enable": false,
+            "offset": 1.5
+          },
+          "film": {
+            "enable": false,
+            "grayscale": false,
+            "noiseIntensity": 0.35,
+            "scanlinesIntensity": 0,
+            "scanlinesCount": 2048
+          },
+          "chromaticAberration": {
+            "enable": false,
+            "chromaFactor": 0.025
+          },
+          "FXAA": {
+            "enable": false
+          },
+          "MSAA": {
+            "enable": true
+          },
+          "temporalSuperSampling": {
+            "enable": false,
+            "size": 30
+          }
+        },
+        "background": {
+          "type": "cube",
+          "value": [
+            "/image/posx.jpg",
+            "/image/negx.jpg",
+            "/image/posy.jpg",
+            "/image/negy.jpg",
+            "/image/posz.jpg",
+            "/image/negz.jpg"
+          ]
+        },
+        "visibleLevel": [
+          11,
+          23
+        ],
+        "environment": {
+          "type": "none",
+          "value": "",
+          "diffuseIntensity": 0.75,
+          "specularIntensity": 1
+        }
+      },
+      {
+        "lights": {
+          "ambientLights": [
+            {
+              "name": "mainAmbientLight",
+              "color": "#ebfbff",
+              "intensity": 1.6,
+              "groups": [
+                0
+              ],
+              "coordinates": [
+                104.30264700000001,
+                28.480581
+              ]
+            }
+          ],
+          "directionalLights": [
+            {
+              "enableShadow": true,
+              "intensity": 0.9,
+              "color": "#ffffff",
+              "shadowBias": -0.0019,
+              "shadowQuality": 4096,
+              "horzAngle": -23,
+              "vertAngle": 184.5,
+              "visible": true,
+              "bindCamera": true,
+              "distance": 166021.2039403983,
+              "farFactor": 2,
+              "groups": [
+                0
+              ],
+              "coordinates": [
+                104.30264700000001,
+                28.480581
+              ]
+            },
+            {
+              "enableShadow": false,
+              "intensity": 0,
+              "color": "#ffffff",
+              "shadowBias": -0.003,
+              "shadowQuality": 2048,
+              "horzAngle": 149,
+              "vertAngle": -10,
+              "visible": true,
+              "bindCamera": false,
+              "distance": 2000,
+              "farFactor": 2,
+              "groups": [
+                0
+              ],
+              "coordinates": [
+                104.30264700000001,
+                28.480581
+              ]
+            },
+            {
+              "enableShadow": false,
+              "intensity": 0.3,
+              "color": "#ffffff",
+              "shadowBias": -0.003,
+              "shadowQuality": 2048,
+              "horzAngle": -292.5,
+              "vertAngle": -360,
+              "visible": false,
+              "bindCamera": false,
+              "distance": 2000,
+              "farFactor": 2,
+              "groups": [
+                0
+              ],
+              "coordinates": [
+                104.30264700000001,
+                28.480581
+              ]
+            }
+          ],
+          "hemisphereLights": [
+            {
+              "name": "",
+              "intensity": 0.1,
+              "color": "#4dcfff",
+              "groundColor": "#222222",
+              "groups": [
+                0
+              ],
+              "coordinates": [
+                104.30264700000001,
+                28.480581
+              ]
+            }
+          ]
+        },
+        "cameraEffects": {
+          "glow": {
+            "enable": true,
+            "strength": 1.61,
+            "threshold": 0.2,
+            "radius": 0.39,
+            "tag": "MiddleGlow"
+          },
+          "innerGlow": {
+            "color": [
+              1,
+              0,
+              0,
+              1
+            ],
+            "enable": true,
+            "strength": 2,
+            "stride": 10
+          },
+          "tailing": {
+            "enable": true,
+            "direction": [
+              0,
+              1
+            ],
+            "center": [
+              0.5,
+              0.5
+            ]
+          },
+          "radial": {
+            "enable": true,
+            "center": [
+              0.5,
+              0.5
+            ]
+          },
+          "ghosting": {
+            "enable": true,
+            "center": [
+              0.5,
+              0.5
+            ]
+          },
+          "lineBloom": {
+            "enable": true,
+            "blendRate": 0.7,
+            "blurSize": 1,
+            "strength": 1
+          },
+          "outLine": {
+            "strength": 1.5,
+            "thickness": 1
+          }
+        },
+        "postEffects": {
+          "enable": true,
+          "bloom": {
+            "enable": true,
+            "strength": 0.19,
+            "radius": 3.1,
+            "threshold": 0.54
+          },
+          "screenSpaceAmbientOcclusion": {
+            "enable": true,
+            "radius": 1.6,
+            "quality": "ultra",
+            "intensity": 0.68,
+            "temporalFilter": true,
+            "ignoreTransparent": false
+          },
+          "groundTruthAmbientOcclusion": {
+            "enable": true,
+            "multiBounce": true,
+            "maxDistance": 36.3,
+            "maxPixel": 21,
+            "rayMarchSegment": 10,
+            "darkFactor": 1
+          },
+          "screenSpaceReflection": {
+            "enable": false,
+            "maxRayDistance": 213,
+            "pixelStride": 23,
+            "enablePixelStrideZCutoff": false,
+            "falloff": 0,
+            "strength": 0.8,
+            "pixelStrideZCutoff": 50,
+            "screenEdgeFadeStart": 0.9,
+            "eyeFadeStart": 0.4,
+            "eyeFadeEnd": 0.8,
+            "minGlossiness": 0.2
+          },
+          "colorCorrection": {
+            "enable": true,
+            "exposure": 0,
+            "brightness": 0,
+            "contrast": 1.25,
+            "saturation": 1.1,
+            "gamma": 1
+          },
+          "dof": {
+            "enable": false,
+            "focalDepth": 1,
+            "focalLength": 24,
+            "fstop": 0.9,
+            "maxblur": 1,
+            "threshold": 0.9,
+            "gain": 1,
+            "bias": 0.5,
+            "dithering": 0.0001
+          },
+          "vignetting": {
+            "enable": false,
+            "color": [
+              0.19215686274509805,
+              0.5450980392156862,
+              0.8
+            ],
+            "offset": 1.5
+          },
+          "blurEdge": {
+            "enable": false,
+            "offset": 1.5
+          },
+          "film": {
+            "enable": false,
+            "grayscale": false,
+            "noiseIntensity": 0.35,
+            "scanlinesIntensity": 0,
+            "scanlinesCount": 2048
+          },
+          "chromaticAberration": {
+            "enable": false,
+            "chromaFactor": 0.025
+          },
+          "FXAA": {
+            "enable": false
+          },
+          "MSAA": {
+            "enable": true
+          },
+          "temporalSuperSampling": {
+            "enable": false,
+            "size": 30
+          }
+        },
+        "background": {
+          "type": "image",
+          "value": "/image/seedvr2 修复_00026_.png"
+        },
+        "visibleLevel": [
+          0,
+          11
+        ],
+        "environment": {
+          "type": "none",
+          "value": "",
+          "diffuseIntensity": 0.75,
+          "specularIntensity": 1
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,574 @@
+{
+  "essence": {
+    "version": "1.0",
+    "meta": {
+      "name": "vue-core",
+      "type": "library",
+      "industry": "",
+      "description": "vue-core 项目",
+      "source_repo": "https://github.com/vuejs/core.git",
+      "language": "JavaScript",
+      "created_at": "2026-04-15",
+      "updated_at": "2026-04-15",
+      "team": "",
+      "tags": []
+    },
+    "tech_stack": {
+      "frontend": [
+        {
+          "name": "Vue",
+          "version": "1.0.0",
+          "usage": "UI框架"
+        }
+      ],
+      "backend": [
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Node.js",
+          "version": "",
+          "usage": "运行时"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        }
+      ],
+      "database": [],
+      "infrastructure": [],
+      "ai_ml": [
+        {
+          "name": "@vitest/coverage-v8",
+          "version": "^4.1.3",
+          "usage": "RAG服务"
+        }
+      ]
+    },
+    "architecture": {
+      "style": "layered",
+      "layers": [
+        {
+          "name": "展现层",
+          "order": 1,
+          "description": "前端界面展示层",
+          "technologies": [
+            "Vue"
+          ],
+          "components": []
+        },
+        {
+          "name": "应用层",
+          "order": 2,
+          "description": "后端业务逻辑处理层",
+          "technologies": [
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Node.js",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express"
+          ],
+          "components": []
+        },
+        {
+          "name": "AI服务层",
+          "order": 3,
+          "description": "AI/ML 模型服务层",
+          "technologies": [
+            "@vitest/coverage-v8"
+          ],
+          "components": []
+        }
+      ],
+      "data_flow": []
+    },
+    "functionality": {
+      "summary": "vue-core 是典型的 library 类型项目",
+      "core_features": [],
+      "edge_cases": []
+    },
+    "interfaces": {
+      "standards": [
+        "RESTful",
+        "JSON"
+      ],
+      "base_url": "",
+      "auth_type": "none",
+      "endpoints": []
+    },
+    "code_patterns": [
+      {
+        "id": "P001",
+        "type": "error_handling",
+        "name": "Error Handling 模式",
+        "description": "在 scripts\\release.js 中检测到的 error_handling 代码模式",
+        "context": "scripts\\release.js",
+        "code": "try {\n    const sha = await getSha()\n    const res = await fetch(\n      `https://api.github.com/repos/vuejs/core/actions/runs?head_sha=${sha}` +\n        `&status=success&exclude_pull_requests=true`,",
+        "language": "js",
+        "file_path": "scripts\\release.js"
+      },
+      {
+        "id": "P002",
+        "type": "stream_processing",
+        "name": "Stream Processing 模式",
+        "description": "在 scripts\\utils.js 中检测到的 stream_processing 代码模式",
+        "context": "scripts\\utils.js",
+        "code": "_process.stderr?.on('data', chunk => {",
+        "language": "js",
+        "file_path": "scripts\\utils.js"
+      },
+      {
+        "id": "P003",
+        "type": "error_handling",
+        "name": "Error Handling 模式",
+        "description": "在 scripts\\utils.js 中检测到的 error_handling 代码模式",
+        "context": "scripts\\utils.js",
+        "code": "_process.on('error', error => {",
+        "language": "js",
+        "file_path": "scripts\\utils.js"
+      },
+      {
+        "id": "P004",
+        "type": "error_handling",
+        "name": "Error Handling 模式",
+        "description": "在 packages\\compiler-core\\src\\babelUtils.ts 中检测到的 error_handling 代码模式",
+        "context": "packages\\compiler-core\\src\\babelUtils.ts",
+        "code": "// no: try {} catch (NODE) {}",
+        "language": "ts",
+        "file_path": "packages\\compiler-core\\src\\babelUtils.ts"
+      },
+      {
+        "id": "P005",
+        "type": "authentication",
+        "name": "Authentication 模式",
+        "description": "在 packages\\compiler-core\\src\\options.ts 中检测到的 authentication 代码模式",
+        "context": "packages\\compiler-core\\src\\options.ts",
+        "code": "* Elements that should ignore the first newline token per parinsg spec",
+        "language": "ts",
+        "file_path": "packages\\compiler-core\\src\\options.ts"
+      },
+      {
+        "id": "P006",
+        "type": "error_handling",
+        "name": "Error Handling 模式",
+        "description": "在 packages\\compiler-core\\src\\parser.ts 中检测到的 error_handling 代码模式",
+        "context": "packages\\compiler-core\\src\\parser.ts",
+        "code": "try {\n      const plugins = currentOptions.expressionPlugins\n      const options: BabelOptions = {\n        plugins: plugins ? [...plugins, 'typescript'] : ['typescript'],\n      }\n      if (parseMo",
+        "language": "ts",
+        "file_path": "packages\\compiler-core\\src\\parser.ts"
+      },
+      {
+        "id": "P007",
+        "type": "authentication",
+        "name": "Authentication 模式",
+        "description": "在 packages\\compiler-core\\src\\parser.ts 中检测到的 authentication 代码模式",
+        "context": "packages\\compiler-core\\src\\parser.ts",
+        "code": "import Tokenizer, {",
+        "language": "ts",
+        "file_path": "packages\\compiler-core\\src\\parser.ts"
+      },
+      {
+        "id": "P008",
+        "type": "state_management",
+        "name": "State Management 模式",
+        "description": "在 packages\\compiler-core\\src\\tokenizer.ts 中检测到的 state_management 代码模式",
+        "context": "packages\\compiler-core\\src\\tokenizer.ts",
+        "code": "this.entityDecoder = new EntityDecoder(htmlDecodeTree, (cp, consumed) =>",
+        "language": "ts",
+        "file_path": "packages\\compiler-core\\src\\tokenizer.ts"
+      },
+      {
+        "id": "P009",
+        "type": "authentication",
+        "name": "Authentication 模式",
+        "description": "在 packages\\compiler-core\\src\\tokenizer.ts 中检测到的 authentication 代码模式",
+        "context": "packages\\compiler-core\\src\\tokenizer.ts",
+        "code": "* This Tokenizer is adapted from htmlparser2 under the MIT Lic",
+        "language": "ts",
+        "file_path": "packages\\compiler-core\\src\\tokenizer.ts"
+      },
+      {
+        "id": "P010",
+        "type": "state_management",
+        "name": "State Management 模式",
+        "description": "在 packages\\compiler-core\\src\\transform.ts 中检测到的 state_management 代码模式",
+        "context": "packages\\compiler-core\\src\\transform.ts",
+        "code": "helpers: new Map(),",
+        "language": "ts",
+        "file_path": "packages\\compiler-core\\src\\transform.ts"
+      },
+      {
+        "id": "P011",
+        "type": "error_handling",
+        "name": "Error Handling 模式",
+        "description": "在 packages\\compiler-core\\src\\utils.ts 中检测到的 error_handling 代码模式",
+        "context": "packages\\compiler-core\\src\\utils.ts",
+        "code": "try {\n        let ret: Node =\n          exp.ast ||\n          parseExpression(getExpSource(exp), {\n            plugins: context.expressionPlugins\n              ? [...context.expressionPlugins, 't",
+        "language": "ts",
+        "file_path": "packages\\compiler-core\\src\\utils.ts"
+      },
+      {
+        "id": "P012",
+        "type": "authentication",
+        "name": "Authentication 模式",
+        "description": "在 packages\\compiler-core\\src\\utils.ts 中检测到的 authentication 代码模式",
+        "context": "packages\\compiler-core\\src\\utils.ts",
+        "code": "import { isWhitespace } from './tokenizer'",
+        "language": "ts",
+        "file_path": "packages\\compiler-core\\src\\utils.ts"
+      },
+      {
+        "id": "P013",
+        "type": "error_handling",
+        "name": "Error Handling 模式",
+        "description": "在 packages\\compiler-core\\src\\validateExpression.ts 中检测到的 error_handling 代码模式",
+        "context": "packages\\compiler-core\\src\\validateExpression.ts",
+        "code": "try {\n    new Function(\n      asRawStatements\n        ? ` ${exp} `\n        : `return ${asParams ? `(${exp}) => {}` : `(${exp})`}`,\n    )\n  } catch (e: any) {",
+        "language": "ts",
+        "file_path": "packages\\compiler-core\\src\\validateExpression.ts"
+      }
+    ],
+    "deployment": {
+      "environment": "",
+      "requirements": [],
+      "config_vars": [],
+      "start_command": "",
+      "health_check": {
+        "endpoint": "/health",
+        "method": "GET",
+        "expected_status": 200
+      }
+    }
+  }
+}

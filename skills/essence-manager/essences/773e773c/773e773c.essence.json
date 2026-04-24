@@ -1,0 +1,415 @@
+{
+  "essence": {
+    "version": "1.0",
+    "meta": {
+      "name": "dawn",
+      "type": "library",
+      "industry": "",
+      "description": "dawn 项目",
+      "source_repo": "https://github.com/google/dawn.git",
+      "language": "Python",
+      "created_at": "2026-04-15",
+      "updated_at": "2026-04-15",
+      "team": "",
+      "tags": []
+    },
+    "tech_stack": {
+      "frontend": [],
+      "backend": [
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Node.js",
+          "version": "",
+          "usage": "运行时"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        },
+        {
+          "name": "Express",
+          "version": "",
+          "usage": "Web框架"
+        }
+      ],
+      "database": [],
+      "infrastructure": [],
+      "ai_ml": []
+    },
+    "architecture": {
+      "style": "layered",
+      "layers": [
+        {
+          "name": "应用层",
+          "order": 1,
+          "description": "后端业务逻辑处理层",
+          "technologies": [
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Node.js",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express",
+            "Express"
+          ],
+          "components": []
+        }
+      ],
+      "data_flow": [],
+      "diagram": "```mermaid\ngraph TB\n    %% 架构层级\n    L1[\"应用层<br/>(Express, Express, Express, Express, Node.js, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express)\"]\n```\n\n## 架构说明\n\n### 1. 应用层\n后端业务逻辑处理层\n\n**技术栈**: Express, Express, Express, Express, Node.js, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express, Express\n"
+    },
+    "functionality": {
+      "summary": "dawn 是典型的 library 类型项目",
+      "core_features": [],
+      "edge_cases": []
+    },
+    "interfaces": {
+      "standards": [
+        "RESTful",
+        "JSON"
+      ],
+      "base_url": "",
+      "auth_type": "none",
+      "endpoints": []
+    },
+    "code_patterns": [
+      {
+        "id": "P001",
+        "type": "error_handling",
+        "name": "Error Handling 模式",
+        "description": "在 third_party\\emdawnwebgpu\\pkg\\webgpu\\src\\library_webgpu.js 中检测到的 error_handling 代码模式",
+        "context": "third_party\\emdawnwebgpu\\pkg\\webgpu\\src\\library_webgpu.js",
+        "code": "try {\n      mapped = buffer.getMappedRange(offset, size);\n    } catch (ex) {",
+        "language": "js",
+        "file_path": "third_party\\emdawnwebgpu\\pkg\\webgpu\\src\\library_webgpu.js"
+      },
+      {
+        "id": "P002",
+        "type": "state_management",
+        "name": "State Management 模式",
+        "description": "在 webgpu-cts\\failure_browser\\js\\x.js 中检测到的 state_management 代码模式",
+        "context": "webgpu-cts\\failure_browser\\js\\x.js",
+        "code": "this.href = new URL(`#${id}`, location) + \"\";",
+        "language": "js",
+        "file_path": "webgpu-cts\\failure_browser\\js\\x.js"
+      },
+      {
+        "id": "P003",
+        "type": "error_handling",
+        "name": "Error Handling 模式",
+        "description": "在 webgpu-cts\\failure_browser\\js\\x.js 中检测到的 error_handling 代码模式",
+        "context": "webgpu-cts\\failure_browser\\js\\x.js",
+        "code": "try {\n    const lines = await readFileToArrayBrowser(file);\n    return lines;\n  } catch (error) {",
+        "language": "js",
+        "file_path": "webgpu-cts\\failure_browser\\js\\x.js"
+      }
+    ],
+    "deployment": {
+      "environment": "",
+      "requirements": [],
+      "config_vars": [],
+      "start_command": "",
+      "health_check": {
+        "endpoint": "/health",
+        "method": "GET",
+        "expected_status": 200
+      }
+    }
+  }
+}

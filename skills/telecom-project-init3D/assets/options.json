@@ -1,0 +1,43 @@
+{
+  "route": {
+    "path": "/3d",
+    "name": "3d"
+  },
+  "3D": {
+    "designWidth": 3860,
+    "designHeight": 1689
+  },
+  "map": {
+    "prefix": "__MAP_PACKAGE_PREFIX__",
+    "path": "__MAP_PACKAGE_PATH__",
+    "realisticTileServiceUrl": "",
+    "restrictedLevel": 23
+  },
+  "defView": {
+    "position": [12602891.063584436, 9469096.475266974, 2223277.058373387],
+    "target": [12199452.766748868, 1177098.7762293569, -2797062.680982641],
+    "fov": 30
+  },
+  "scene": {
+    "url": "__SCENE_URL__",
+    "lonlat": [106.1, 33.540665487592797],
+    "azimuth": 0,
+    "height": 0,
+    "theme": "__SCENE_THEME__"
+  },
+  "defaultResources": {
+    "mapPackage": {
+      "name": "春节-场景包0130",
+      "prefix": "/themes/春节-场景包0130",
+      "path": "/themes/春节-场景包0130/map.json"
+    },
+    "scene": {
+      "name": "多层架构顶3D场景23",
+      "url": "/themes/scene/多层架构顶3D场景23/index.json",
+      "theme": "/themes/scene/架构效果环境23/bundle.json",
+      "lonlat": [106.1, 33.540665487592797],
+      "azimuth": 0,
+      "height": 0
+    }
+  }
+}

@@ -1,0 +1,107 @@
+# 电信项目管理工作流程定义
+
+workflows:
+  # 完整流程
+  full:
+    name: "电信项目完整创建流程"
+    description: "从项目初始化到3D场景配置的完整流程"
+    stages:
+      - id: bootstrap
+        name: "项目初始化"
+        skill: telecom-project-bootstrap
+        description: "创建 Vue3 + Vite 基础项目结构"
+        required: true
+        params:
+          - name: project_name
+            label: "项目名称"
+            type: input
+            required: true
+            placeholder: "请输入项目名称"
+          - name: template
+            label: "项目模板"
+            type: select
+            options:
+              - value: default
+                label: "默认模板"
+              - value: minimal
+                label: "最小模板"
+            default: default
+      
+      - id: init3D
+        name: "3D场景初始化"
+        skill: telecom-project-init3D
+        description: "配置 ThingJS 3D 场景环境"
+        depends_on: [bootstrap]
+        required: true
+        params:
+          - name: scene_type
+            label: "场景类型"
+            type: select
+            options:
+              - value: earth
+                label: "地球模式 (Earth)"
+              - value: campus
+                label: "园区模式 (Campus)"
+            required: true
+          - name: map_package
+            label: "地图包路径"
+            type: input
+            required: false
+            placeholder: "如：map-package/xxx"
+      
+      - id: verify
+        name: "项目验证"
+        description: "验证项目结构完整性"
+        depends_on: [init3D]
+        required: false
+
+  # 快速流程 - 仅初始化
+  bootstrap-only:
+    name: "项目框架初始化"
+    description: "仅创建 Vue3 基础项目结构"
+    stages:
+      - id: bootstrap
+        name: "项目初始化"
+        skill: telecom-project-bootstrap
+        description: "创建 Vue3 + Vite 基础项目结构"
+        required: true
+        params:
+          - name: project_name
+            label: "项目名称"
+            type: input
+            required: true
+          - name: template
+            label: "项目模板"
+            type: select
+            default: default
+
+  # 3D扩展流程
+  init3D-only:
+    name: "3D场景扩展"
+    description: "为已有项目添加3D场景支持"
+    requires_bootstrap: true
+    stages:
+      - id: init3D
+        name: "3D场景初始化"
+        skill: telecom-project-init3D
+        description: "配置 ThingJS 3D 场景环境"
+        required: true
+        params:
+          - name: scene_type
+            label: "场景类型"
+            type: select
+            required: true
+          - name: map_package
+            label: "地图包路径"
+            type: input
+            required: false
+
+# 技能别名定义
+skills:
+  bootstrap:
+    full_name: telecom-project-bootstrap
+    location: ../telecom-project-bootstrap
+    
+  init3D:
+    full_name: telecom-project-init3D
+    location: ../telecom-project-init3D

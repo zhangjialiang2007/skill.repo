@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Essence 管理器 - 存量项目总结</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg-light: #f8fafc;
+            --border-color: #e2e8f0;
+            --text-muted: #64748b;
+        }
+        
+        body {
+            background: var(--bg-light);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+        
+        .container {
+            max-width: 1000px;
+            padding-top: 40px;
+            padding-bottom: 60px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+        
+        .header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 24px;
+        }
+        
+        .card-header {
+            background: white;
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 24px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        
+        .card-body {
+            padding: 24px;
+        }
+        
+        .form-label {
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 6px;
+        }
+        
+        .form-control, .form-select {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 0.95rem;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+        
+        .form-text {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            border: none;
+            padding: 12px 32px;
+            font-weight: 600;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+        
+        .btn-primary:disabled {
+            background: #a5b4fc;
+        }
+        
+        .btn-secondary {
+            background: white;
+            border: 1px solid var(--border-color);
+            color: #374151;
+            padding: 12px 24px;
+            font-weight: 500;
+            border-radius: 8px;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--bg-light);
+        }
+        
+        .btn-group {
+            gap: 12px;
+        }
+        
+        /* 进度条 */
+        .progress-section {
+            display: none;
+            margin-top: 24px;
+        }
+        
+        .progress-section.show {
+            display: block;
+        }
+        
+        .progress {
+            height: 8px;
+            border-radius: 4px;
+            background: #e2e8f0;
+        }
+        
+        .progress-bar {
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .status-text {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 8px;
+        }
+        
+        /* 架构图区域 */
+        .architecture-section {
+            display: none;
+            margin-top: 32px;
+        }
+        
+        .architecture-section.show {
+            display: block;
+        }
+        
+        .diagram-container {
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+            margin-top: 16px;
+            overflow-x: auto;
+        }
+        
+        .diagram-container .mermaid {
+            display: flex;
+            justify-content: center;
+        }
+        
+        /* Essence 详情 */
+        .essence-details {
+            display: none;
+            margin-top: 32px;
+        }
+        
+        .essence-details.show {
+            display: block;
+        }
+        
+        .detail-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+        
+        .detail-card h5 {
+            color: #1e293b;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .detail-card h5 .badge {
+            font-size: 0.75rem;
+        }
+        
+        .detail-card ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        
+        .detail-card li {
+            color: #475569;
+            margin-bottom: 6px;
+        }
+        
+        /* 文件列表 */
+        .file-list {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 16px;
+        }
+        
+        .file-item {
+            display: flex;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .file-item:last-child {
+            border-bottom: none;
+        }
+        
+        .file-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+        }
+        
+        .file-icon svg {
+            width: 16px;
+            height: 16px;
+            color: white;
+        }
+        
+        .file-name {
+            font-weight: 500;
+            color: #1e293b;
+        }
+        
+        .file-size {
+            margin-left: auto;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+        
+        /* 历史记录 */
+        .history-section {
+            margin-top: 48px;
+        }
+        
+        .history-item {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: box-shadow 0.2s;
+        }
+        
+        .history-item:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .history-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 16px;
+        }
+        
+        .history-icon svg {
+            width: 20px;
+            height: 20px;
+            color: white;
+        }
+        
+        .history-info {
+            flex: 1;
+        }
+        
+        .history-name {
+            font-weight: 600;
+            color: #1e293b;
+        }
+        
+        .history-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        
+        .history-type {
+            padding: 4px 12px;
+            background: #e0e7ff;
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        /* Toast 通知 */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1050;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Essence 管理器</h1>
+            <p>存量项目总结 - 从 Git 仓库提取标准化项目架构</p>
+        </div>
+
+        <!-- 输入表单 -->
+        <div class="card">
+            <div class="card-header">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16" style="margin-right: 8px;">
+                    <path d="M8 0a6 6 0 1 0 0 12A6 6 0 0 0 8 0zM1 8a7 7 0 1 1 14 0A7 7 0 0 1 1 8z"/>
+                    <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z"/>
+                    <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0z"/>
+                </svg>
+                项目信息
+            </div>
+            <div class="card-body">
+                <form id="extractForm">
+                    <!-- Git 仓库地址 -->
+                    <div class="mb-4">
+                        <label class="form-label">Git 仓库地址 <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="gitUrl" 
+                               placeholder="https://github.com/username/repo.git 或 git@github.com:username/repo.git"
+                               required>
+                        <div class="form-text">支持 HTTPS 和 SSH 协议的 Git 仓库地址</div>
+                    </div>
+
+                    <!-- 项目名称 -->
+                    <div class="mb-4">
+                        <label class="form-label">项目名称 <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="projectName" 
+                               placeholder="给项目起一个简洁的名称" required>
+                    </div>
+
+                    <!-- 分支和 Token -->
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label">分支</label>
+                            <input type="text" class="form-control" id="branch" value="main" placeholder="main">
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label">私有仓库 Token</label>
+                            <input type="password" class="form-control" id="gitToken" placeholder="可选，用于私有仓库">
+                            <div class="form-text">私有仓库需要提供访问令牌</div>
+                        </div>
+                    </div>
+
+                    <!-- 项目类型 -->
+                    <div class="mb-4">
+                        <label class="form-label">项目类型</label>
+                        <select class="form-select" id="projectType">
+                            <option value="auto">自动检测</option>
+                            <option value="api_server">API 服务</option>
+                            <option value="web_app">Web 应用</option>
+                            <option value="big_screen">大屏项目</option>
+                            <option value="mobile_app">移动应用</option>
+                            <option value="library">工具库</option>
+                            <option value="cli_tool">命令行工具</option>
+                        </select>
+                    </div>
+
+                    <!-- 可选文档 -->
+                    <div class="accordion" id="docsAccordion">
+                        <div class="accordion-item border-0">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" 
+                                        data-bs-toggle="collapse" data-bs-target="#docsCollapse"
+                                        style="padding: 0; background: none; box-shadow: none;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" style="margin-right: 8px;">
+                                        <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z"/>
+                                        <path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2zm10-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1z"/>
+                                    </svg>
+                                    添加可选文档（PRD、设计文档等）
+                                </button>
+                            </h2>
+                            <div id="docsCollapse" class="accordion-collapse collapse">
+                                <div class="accordion-body" style="padding-left: 0; padding-right: 0;">
+                                    <div class="mb-3">
+                                        <label class="form-label">PRD 文档</label>
+                                        <textarea class="form-control" id="prdDoc" rows="3" 
+                                                  placeholder="项目需求文档内容"></textarea>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">设计文档</label>
+                                        <textarea class="form-control" id="designDoc" rows="3" 
+                                                  placeholder="功能设计、接口设计、数据库设计等"></textarea>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">变更日志</label>
+                                        <textarea class="form-control" id="changelogDoc" rows="3" 
+                                                  placeholder="项目迭代和变更记录"></textarea>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">使用手册</label>
+                                        <textarea class="form-control" id="manualDoc" rows="3" 
+                                                  placeholder="项目使用说明和操作手册"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 按钮 -->
+                    <div class="btn-group mt-4">
+                        <button type="submit" class="btn btn-primary" id="submitBtn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16" style="margin-right: 6px;">
+                                <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z"/>
+                                <path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2zm10-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1z"/>
+                            </svg>
+                            开始总结
+                        </button>
+                    </div>
+                </form>
+
+                <!-- 进度显示 -->
+                <div class="progress-section" id="progressSection">
+                    <div class="progress">
+                        <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+                    </div>
+                    <div class="status-text" id="statusText">准备中...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 架构图展示 -->
+        <div class="card architecture-section" id="architectureSection">
+            <div class="card-header">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16" style="margin-right: 8px;">
+                    <path d="M0 0h16v16H0z" fill="none"/>
+                    <path d="M14 3H2a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1zM2 2h12v8H2V2z"/>
+                    <circle cx="5" cy="5" r="1"/>
+                    <circle cx="11" cy="5" r="1"/>
+                    <circle cx="5" cy="8" r="1"/>
+                    <circle cx="11" cy="8" r="1"/>
+                </svg>
+                架构图
+            </div>
+            <div class="card-body">
+                <div class="diagram-container" id="diagramContainer">
+                    <div class="mermaid" id="architectureDiagram">
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <button class="btn btn-secondary" id="saveDiagramBtn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" style="margin-right: 6px;">
+                            <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+                            <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
+                        </svg>
+                        保存架构图
+                    </button>
+                    <button class="btn btn-secondary" id="viewDetailsBtn">
+                        查看详情
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Essence 详情 -->
+        <div class="card essence-details" id="essenceDetails">
+            <div class="card-header">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16" style="margin-right: 8px;">
+                    <path d="M10.5 8.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/>
+                    <path d="M2 4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-1.172a2 2 0 0 1-1.414-.586l-.828-.828A2 2 0 0 0 9.172 2H6.828a2 2 0 0 0-1.414.586l-.828.828A2 2 0 0 1 3.172 4H2zm.5 2a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1zm9 2.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z"/>
+                </svg>
+                Essence 详情
+            </div>
+            <div class="card-body" id="essenceDetailsBody">
+                <!-- 动态填充 -->
+            </div>
+        </div>
+
+        <!-- 历史记录 -->
+        <div class="history-section">
+            <h4 class="mb-3" style="color: #1e293b;">已提炼的 Essence</h4>
+            <div id="historyList">
+                <!-- 动态加载 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast-container">
+        <div class="toast align-items-center text-bg-success border-0" id="successToast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body" id="toastMessage">
+                    操作成功
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+        // 初始化 Mermaid
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'base',
+            themeVariables: {
+                primaryColor: '#4f46e5',
+                primaryTextColor: '#1e293b',
+                primaryBorderColor: '#c7d2fe',
+                lineColor: '#94a3b8',
+                secondaryColor: '#f1f5f9',
+                tertiaryColor: '#f8fafc'
+            },
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+
+        // 全局变量
+        let currentTaskId = null;
+        let currentEssence = null;
+
+        // 显示 Toast
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('successToast');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.textContent = message;
+            
+            if (isError) {
+                toast.classList.remove('text-bg-success');
+                toast.classList.add('text-bg-danger');
+            } else {
+                toast.classList.remove('text-bg-danger');
+                toast.classList.add('text-bg-success');
+            }
+            
+            const bsToast = new bootstrap.Toast(toast);
+            bsToast.show();
+        }
+
+        // 显示进度
+        function showProgress(progress, message) {
+            const progressSection = document.getElementById('progressSection');
+            const progressBar = document.getElementById('progressBar');
+            const statusText = document.getElementById('statusText');
+            
+            progressSection.classList.add('show');
+            progressBar.style.width = progress + '%';
+            statusText.textContent = message;
+        }
+
+        // 隐藏进度
+        function hideProgress() {
+            const progressSection = document.getElementById('progressSection');
+            progressSection.classList.remove('show');
+        }
+
+        // 显示架构图
+        function showArchitecture(diagram) {
+            const architectureSection = document.getElementById('architectureSection');
+            const diagramContainer = document.getElementById('architectureDiagram');
+            
+            // 提取 mermaid 代码块
+            const mermaidMatch = diagram.match(/```mermaid\n([\s\S]*?)```/);
+            if (mermaidMatch) {
+                diagramContainer.textContent = mermaidMatch[1].trim();
+            }
+            
+            architectureSection.classList.add('show');
+            
+            // 重新渲染 Mermaid
+            mermaid.run({
+                nodes: [diagramContainer]
+            });
+        }
+
+        // 显示 Essence 详情
+        function showEssenceDetails(essence) {
+            const detailsSection = document.getElementById('essenceDetails');
+            const detailsBody = document.getElementById('essenceDetailsBody');
+            
+            const e = essence.essence;
+            const meta = e.meta;
+            const techStack = e.tech_stack;
+            const interfaces = e.interfaces;
+            
+            let html = `
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="detail-card">
+                            <h5>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                                    <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/>
+                                </svg>
+                                ${meta.name}
+                                <span class="badge bg-primary">${meta.type}</span>
+                            </h5>
+                            <p class="text-muted mb-2">${meta.description || '无描述'}</p>
+                            <p class="mb-1"><strong>语言:</strong> ${meta.language || '未检测'}</p>
+                            <p class="mb-1"><strong>仓库:</strong> <a href="${meta.source_repo}" target="_blank">${meta.source_repo}</a></p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="detail-card">
+                            <h5>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                                    <path d="M1 0L0 1l2.5 2.5L0 6l1 1 3.5-3.5L5 4l1-1-1.5-1.5L6 0H5L4 1 1 0z"/>
+                                    <path d="M10.5 9.5L9 8l3.5 3.5 1.5-1.5-1-1L14 8l-1-1-2.5 2.5z"/>
+                                    <path d="M6 14.5l4-4-1-1-4 4 1 1z"/>
+                                </svg>
+                                技术栈
+                            </h5>
+                            <div class="mt-2">
+                                ${techStack.frontend && techStack.frontend.length ? `<div class="mb-2"><strong>前端:</strong> ${techStack.frontend.map(t => t.name).join(', ')}</div>` : ''}
+                                ${techStack.backend && techStack.backend.length ? `<div class="mb-2"><strong>后端:</strong> ${techStack.backend.map(t => t.name).join(', ')}</div>` : ''}
+                                ${techStack.database && techStack.database.length ? `<div class="mb-2"><strong>数据库:</strong> ${techStack.database.map(t => t.name).join(', ')}</div>` : ''}
+                                ${techStack.ai_ml && techStack.ai_ml.length ? `<div class="mb-2"><strong>AI/ML:</strong> ${techStack.ai_ml.map(t => t.name).join(', ')}</div>` : ''}
+                                ${techStack.infrastructure && techStack.infrastructure.length ? `<div class="mb-2"><strong>基础设施:</strong> ${techStack.infrastructure.map(t => t.name).join(', ')}</div>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="detail-card">
+                    <h5>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h12zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2z"/>
+                            <path d="M8 4.5a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4.5z"/>
+                        </svg>
+                        API 接口 (${interfaces.endpoints ? interfaces.endpoints.length : 0} 个)
+                    </h5>
+                    ${interfaces.endpoints && interfaces.endpoints.length ? `
+                        <div class="table-responsive mt-2">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>方法</th>
+                                        <th>路径</th>
+                                        <th>描述</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${interfaces.endpoints.slice(0, 10).map(ep => `
+                                        <tr>
+                                            <td><span class="badge bg-${getMethodColor(ep.method)}">${ep.method}</span></td>
+                                            <td><code>${ep.path}</code></td>
+                                            <td>${ep.description || '-'}</td>
+                                        </tr>
+                                    `).join('')}
+                                    ${interfaces.endpoints.length > 10 ? `<tr><td colspan="3" class="text-muted">...还有 ${interfaces.endpoints.length - 10} 个接口</td></tr>` : ''}
+                                </tbody>
+                            </table>
+                        </div>
+                    ` : '<p class="text-muted">未检测到 API 接口</p>'}
+                </div>
+                
+                ${e.code_patterns && e.code_patterns.length ? `
+                    <div class="detail-card">
+                        <h5>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h12zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2z"/>
+                                <path d="M6.854 4.646a.5.5 0 0 1 0 .708L4.207 8l2.647 2.646a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 0 1 .708 0zm2.292 0a.5.5 0 0 0 0 .708L11.793 8l-2.647 2.646a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708 0z"/>
+                            </svg>
+                            代码模式 (${e.code_patterns.length} 个)
+                        </h5>
+                        <ul class="mt-2">
+                            ${e.code_patterns.map(p => `<li><strong>${p.name}</strong>: ${p.description}</li>`).join('')}
+                        </ul>
+                    </div>
+                ` : ''}
+                
+                <div class="file-list mt-3">
+                    <h6 class="mb-3">输出文件</h6>
+                    <div class="file-item">
+                        <div class="file-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5L14 4.5zm-3 0A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4.5h-2z"/>
+                            </svg>
+                        </div>
+                        <span class="file-name">${currentTaskId}.essence.json</span>
+                        <span class="file-size">Essence 标准文件</span>
+                    </div>
+                    <div class="file-item">
+                        <div class="file-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5L14 4.5zm-3 0A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4.5h-2z"/>
+                            </svg>
+                        </div>
+                        <span class="file-name">architecture.md</span>
+                        <span class="file-size">架构说明文档</span>
+                    </div>
+                </div>
+            `;
+            
+            detailsBody.innerHTML = html;
+            detailsSection.classList.add('show');
+        }
+
+        function getMethodColor(method) {
+            const colors = {
+                'GET': 'success',
+                'POST': 'primary',
+                'PUT': 'warning',
+                'DELETE': 'danger',
+                'PATCH': 'info'
+            };
+            return colors[method.toUpperCase()] || 'secondary';
+        }
+
+        // 加载历史记录
+        function loadHistory() {
+            fetch('/api/essences')
+                .then(res => res.json())
+                .then(data => {
+                    const historyList = document.getElementById('historyList');
+                    if (data.essences && data.essences.length) {
+                        historyList.innerHTML = data.essences.map(e => `
+                            <div class="history-item" onclick="loadEssence('${e.id}')">
+                                <div class="history-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                                        <path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2zm10-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1z"/>
+                                        <path d="M6 5h4v1H6V5zm0 3h4v1H6V8zm0 3h4v1H6v-1z"/>
+                                    </svg>
+                                </div>
+                                <div class="history-info">
+                                    <div class="history-name">${e.name}</div>
+                                    <div class="history-meta">更新于 ${e.updated_at || '未知'}</div>
+                                </div>
+                                <span class="history-type">${e.type || 'unknown'}</span>
+                            </div>
+                        `).join('');
+                    } else {
+                        historyList.innerHTML = '<p class="text-muted">暂无已提炼的 Essence</p>';
+                    }
+                })
+                .catch(err => {
+                    console.error('加载历史记录失败:', err);
+                });
+        }
+
+        // 加载 Essence 详情
+        function loadEssence(essenceId) {
+            fetch(`/api/essence/${essenceId}`)
+                .then(res => res.json())
+                .then(data => {
+                    currentTaskId = essenceId;
+                    currentEssence = data;
+                    
+                    if (data.essence && data.essence.architecture && data.essence.architecture.diagram) {
+                        showArchitecture(data.essence.architecture.diagram);
+                    }
+                    showEssenceDetails(data);
+                })
+                .catch(err => {
+                    showToast('加载 Essence 失败', true);
+                });
+        }
+
+        // 表单提交
+        document.getElementById('extractForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>处理中...';
+            
+            const gitUrl = document.getElementById('gitUrl').value.trim();
+            const projectName = document.getElementById('projectName').value.trim();
+            const branch = document.getElementById('branch').value.trim() || 'main';
+            const gitToken = document.getElementById('gitToken').value.trim();
+            const projectType = document.getElementById('projectType').value;
+            
+            // 收集可选文档
+            const documents = {
+                prd: document.getElementById('prdDoc').value.trim(),
+                design: document.getElementById('designDoc').value.trim(),
+                changelog: document.getElementById('changelogDoc').value.trim(),
+                manual: document.getElementById('manualDoc').value.trim()
+            };
+            
+            try {
+                showProgress(10, '正在提交任务...');
+                
+                const response = await fetch('/api/extract', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        git_url: gitUrl,
+                        project_name: projectName,
+                        branch: branch,
+                        git_token: gitToken,
+                        project_type: projectType,
+                        documents: documents
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(result.error || '提交失败');
+                }
+                
+                currentTaskId = result.task_id;
+                showProgress(50, result.message || '处理中...');
+                
+                // 轮询任务状态
+                pollTaskStatus(result.task_id);
+                
+            } catch (error) {
+                showToast(error.message, true);
+                hideProgress();
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '开始总结';
+            }
+        });
+
+        // 轮询任务状态
+        async function pollTaskStatus(taskId) {
+            const maxAttempts = 120;
+            let attempts = 0;
+            
+            const poll = async () => {
+                try {
+                    const response = await fetch(`/api/task/${taskId}`);
+                    const task = await response.json();
+                    
+                    showProgress(task.progress || 0, task.message || '处理中...');
+                    
+                    if (task.status === 'completed') {
+                        hideProgress();
+                        
+                        // 加载结果
+                        if (task.result) {
+                            loadEssence(taskId);
+                            showToast('Essence 提炼完成！');
+                        }
+                        
+                        // 重新加载历史
+                        loadHistory();
+                        
+                        // 重置按钮
+                        const submitBtn = document.getElementById('submitBtn');
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = '开始总结';
+                        
+                        return;
+                    }
+                    
+                    if (task.status === 'failed') {
+                        hideProgress();
+                        showToast(task.error || '处理失败', true);
+                        
+                        const submitBtn = document.getElementById('submitBtn');
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = '开始总结';
+                        
+                        return;
+                    }
+                    
+                    attempts++;
+                    if (attempts < maxAttempts) {
+                        setTimeout(poll, 3000);
+                    } else {
+                        hideProgress();
+                        showToast('任务超时', true);
+                        
+                        const submitBtn = document.getElementById('submitBtn');
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = '开始总结';
+                    }
+                    
+                } catch (error) {
+                    console.error('轮询状态失败:', error);
+                    attempts++;
+                    if (attempts < maxAttempts) {
+                        setTimeout(poll, 5000);
+                    }
+                }
+            };
+            
+            poll();
+        }
+
+        // 保存架构图
+        document.getElementById('saveDiagramBtn').addEventListener('click', function() {
+            const diagramContainer = document.getElementById('architectureDiagram');
+            const svg = diagramContainer.querySelector('svg');
+            
+            if (svg) {
+                // 创建下载链接
+                const svgData = new XMLSerializer().serializeToString(svg);
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                const img = new Image();
+                
+                img.onload = function() {
+                    canvas.width = img.width * 2;
+                    canvas.height = img.height * 2;
+                    ctx.scale(2, 2);
+                    ctx.drawImage(img, 0, 0);
+                    
+                    const pngUrl = canvas.toDataURL('image/png');
+                    const downloadLink = document.createElement('a');
+                    downloadLink.href = pngUrl;
+                    downloadLink.download = `architecture-${currentTaskId}.png`;
+                    downloadLink.click();
+                    
+                    showToast('架构图已保存');
+                };
+                
+                img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgData)));
+            } else {
+                showToast('请先生成架构图', true);
+            }
+        });
+
+        // 查看详情按钮
+        document.getElementById('viewDetailsBtn').addEventListener('click', function() {
+            const detailsSection = document.getElementById('essenceDetails');
+            detailsSection.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            loadHistory();
+        });
+    </script>
+</body>
+</html>
